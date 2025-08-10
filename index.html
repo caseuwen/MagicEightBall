@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Magic Eight Ball</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    #question {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      min-height: 2em;
+    }
+    #answer {
+      margin-top: 15px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #4caf50;
+      min-height: 2em;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #388e3c;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Magic Eight Ball</h1>
+  <button id="askBtn">Ask the Magic Eight Ball</button>
+
+  <div id="question"></div>
+  <div id="answer"></div>
+
+  <script>
+    const responses = [
+      "Absolutely yes!",
+      "No way, not happening.",
+      "Ask again later.",
+      "The stars say yes.",
+      "Don't count on it.",
+      "It is certain.",
+      "Very doubtful.",
+      "Without a doubt."
+    ];
+
+    const askBtn = document.getElementById('askBtn');
+    const questionDiv = document.getElementById('question');
+    const answerDiv = document.getElementById('answer');
+
+    function askQuestion() {
+      let userQuestion = prompt("Ask a yes/no question, or type 'stop' to quit:");
+
+      if (!userQuestion || userQuestion.toLowerCase() === 'stop') {
+        questionDiv.textContent = "Thanks for playing! Goodbye.";
+        answerDiv.textContent = "";
+        askBtn.disabled = true;
+        return;
+      }
+
+      questionDiv.textContent = `Your question: ${userQuestion}`;
+
+      // Pick random response
+      const randomIndex = Math.floor(Math.random() * responses.length);
+      answerDiv.textContent = `Magic Eight Ball says: ${responses[randomIndex]}`;
+    }
+
+    askBtn.addEventListener('click', askQuestion);
+  </script>
+
+</body>
+</html>
